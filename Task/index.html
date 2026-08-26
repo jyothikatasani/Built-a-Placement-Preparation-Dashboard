@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep - Placement Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>CareerPrep</h2>
+                <button id="close-sidebar" class="mobile-only"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <a href="#" data-target="dashboard" class="nav-item active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" data-target="dsa" class="nav-item"><i class="fas fa-code"></i> DSA</a>
+                <a href="#" data-target="java" class="nav-item"><i class="fab fa-java"></i> Java</a>
+                <a href="#" data-target="sql" class="nav-item"><i class="fas fa-database"></i> SQL & DBMS</a>
+                <a href="#" data-target="aptitude" class="nav-item"><i class="fas fa-brain"></i> Aptitude</a>
+                <a href="#" data-target="coding" class="nav-item"><i class="fas fa-laptop-code"></i> Coding Practice</a>
+                <a href="#" data-target="companies" class="nav-item"><i class="fas fa-building"></i> Companies</a>
+                <a href="#" data-target="mocktests" class="nav-item"><i class="fas fa-clock"></i> Mock Tests</a>
+                <a href="#" data-target="interview" class="nav-item"><i class="fas fa-user-tie"></i> Interview Prep</a>
+                <a href="#" data-target="planner" class="nav-item"><i class="fas fa-calendar-alt"></i> Study Planner</a>
+                <a href="#" data-target="notes" class="nav-item"><i class="fas fa-sticky-note"></i> Notes</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="global-search" placeholder="Search tasks, topics, companies...">
+                </div>
+                <div class="topbar-actions">
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="avatar">JS</div>
+                        <span class="student-name">Jyoti</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="pages-container">
+                <!-- Dashboard Section -->
+                <section id="page-dashboard" class="page active">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h1>Welcome back, Jyoti!</h1>
+                            <p>Here is an overview of your preparation.</p>
+                        </div>
+                        <div class="streak-badge">🔥 <span id="streak-count">12</span> Day Streak</div>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color:var(--primary); background:rgba(79, 70, 229, 0.1);"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Overall Progress</h3>
+                                <p class="stat-value" id="stat-progress">68%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color:var(--success); background:rgba(16, 185, 129, 0.1);"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-info">
+                                <h3>Problems Solved</h3>
+                                <p class="stat-value" id="stat-problems">127</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color:var(--warning); background:rgba(245, 158, 11, 0.1);"><i class="fas fa-book"></i></div>
+                            <div class="stat-info">
+                                <h3>Topics Completed</h3>
+                                <p class="stat-value" id="stat-topics">32</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color:var(--danger); background:rgba(239, 68, 68, 0.1);"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <h3>Study Hours</h3>
+                                <p class="stat-value" id="stat-hours">94</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-section">
+                        <div class="chart-card">
+                            <h3>Subject Progress</h3>
+                            <canvas id="subjectProgressChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Weekly Study Hours</h3>
+                            <canvas id="weeklyStudyChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DSA Section -->
+                <section id="page-dsa" class="page">
+                    <div class="page-header">
+                        <h1>Data Structures & Algorithms</h1>
+                        <p>Track your progress across standard DSA topics</p>
+                    </div>
+                    <div class="module-content" id="dsa-content"></div>
+                </section>
+                
+                <!-- Java Section -->
+                <section id="page-java" class="page">
+                    <div class="page-header">
+                        <h1>Java Preparation</h1>
+                        <p>Master Core Java concepts</p>
+                    </div>
+                    <div class="module-content" id="java-content"></div>
+                </section>
+
+                <!-- SQL Section -->
+                <section id="page-sql" class="page">
+                     <div class="page-header">
+                        <h1>SQL & DBMS</h1>
+                        <p>Master databases, transactions and queries</p>
+                    </div>
+                    <div class="module-content" id="sql-content"></div>
+                </section>
+                
+                <!-- Aptitude Section -->
+                <section id="page-aptitude" class="page">
+                     <div class="page-header">
+                        <h1>Aptitude Module</h1>
+                        <p>Quantitative, Verbal, and Logical Reasoning topics</p>
+                    </div>
+                    <div class="module-content" id="aptitude-content"></div>
+                </section>
+
+                <!-- Coding Practice Section -->
+                 <section id="page-coding" class="page">
+                    <div class="page-header">
+                        <h1>Coding Practice</h1>
+                        <p>Monitor the problems you have solved.</p>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Problem Name</th>
+                                    <th>Topic</th>
+                                    <th>Difficulty</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coding-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Companies Section (Placeholder display) -->
+                 <section id="page-companies" class="page">
+                    <div class="page-header">
+                        <h1>Company Specific Prep</h1>
+                        <p>Targeted learning tracks for top recruiters.</p>
+                    </div>
+                    <div class="cards-grid" id="companies-grid"></div>
+                </section>
+
+                <!-- Mock Tests Section -->
+                <section id="page-mocktests" class="page">
+                    <div class="page-header">
+                        <h1>Mock Tests</h1>
+                        <p>Simulate campus placements.</p>
+                    </div>
+                    <div class="cards-grid">
+                        <div class="chart-card">
+                            <h3>TCS Ninja Mock</h3>
+                            <p class="text-muted" style="margin-bottom: 20px;">Aptitude + Coding</p>
+                            <button class="btn btn-primary btn-block">Start Test</button>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Infosys Mock Test</h3>
+                            <p class="text-muted" style="margin-bottom: 20px;">Java + DBMS + Aptitude</p>
+                            <button class="btn btn-primary btn-block">Start Test</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Study Planner Section -->
+                <section id="page-planner" class="page">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h1>Study Planner</h1>
+                            <p>Organize your daily study schedule.</p>
+                        </div>
+                        <button class="btn btn-primary" id="btn-add-task">+ New Task</button>
+                    </div>
+                    <div class="module-content" id="tasks-list"></div>
+                </section>
+                
+                <!-- Notes Section -->
+                <section id="page-notes" class="page">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h1>My Notes</h1>
+                            <p>Quick references and important concepts to remember.</p>
+                        </div>
+                        <button class="btn btn-primary" id="btn-add-note">+ New Note</button>
+                    </div>
+                    <div class="notes-grid" id="notes-grid"></div>
+                </section>
+                
+                <!-- Interview Prep -->
+                <section id="page-interview" class="page">
+                    <div class="page-header">
+                        <h1>Interview Preparation</h1>
+                        <p>Frequently asked technical and HR questions.</p>
+                    </div>
+                    <div class="notes-grid">
+                        <div class="chart-card" style="position:relative;">
+                            <h3 class="note-title">HR: Tell me about yourself</h3>
+                            <p class="note-content">Structure the answer: Background, Academic, Skills, Vision.</p>
+                            <span class="badge badge-difficulty easy" style="display:inline-block; margin-top:15px;">Prepared</span>
+                        </div>
+                        <div class="chart-card" style="position:relative;">
+                            <h3 class="note-title">Tech: OOPs principles in Java</h3>
+                            <p class="note-content">Polymorphism, Inheritance, Encapsulation, Abstraction.</p>
+                            <span class="badge badge-difficulty medium" style="display:inline-block; margin-top:15px;">Learning</span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Task -->
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-task-modal">&times;</span>
+            <h2 style="margin-bottom: 20px;">Add New Study Task</h2>
+            <form id="task-form">
+                <div class="form-group">
+                    <label>Task Name</label>
+                    <input type="text" id="task-name" placeholder="e.g. Practice Linked List questions" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="task-subject">
+                        <option>DSA</option>
+                        <option>Java</option>
+                        <option>SQL/DBMS</option>
+                        <option>Aptitude</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="task-priority">
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Task</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal for Notes -->
+     <div class="modal" id="note-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-note-modal">&times;</span>
+            <h2 style="margin-bottom: 20px;">Create Note</h2>
+            <form id="note-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="note-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="note-content" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Note</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Action success!</div>
+    <script src="script.js"></script>
+</body>
+</html>
